@@ -6,4 +6,9 @@ defmodule SampleAppWeb.PageController do
     # so skip the default app layout.
     render(conn, :home, layout: false)
   end
+
+  def hello(conn,params) do
+    name = params["name"] || "world"
+    html(conn, "Hello "<> name)
+  end
 end

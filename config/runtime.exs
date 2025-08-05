@@ -31,7 +31,7 @@ if config_env() == :prod do
   maybe_ipv6 = if System.get_env("ECTO_IPV6") in ~w(true 1), do: [:inet6], else: []
 
   config :sample_app, SampleApp.Repo,
-    # ssl: true,
+    ssl: true,
     url: database_url,
     pool_size: String.to_integer(System.get_env("POOL_SIZE") || "10"),
     socket_options: maybe_ipv6
@@ -70,15 +70,14 @@ if config_env() == :prod do
   # To get SSL working, you will need to add the `https` key
   # to your endpoint configuration:
   #
-  #     config :sample_app, SampleAppWeb.Endpoint,
-  #       https: [
-  #         ...,
-  #         port: 443,
-  #         cipher_suite: :strong,
-  #         keyfile: System.get_env("SOME_APP_SSL_KEY_PATH"),
-  #         certfile: System.get_env("SOME_APP_SSL_CERT_PATH")
-  #       ]
-  #
+      config :sample_app, SampleAppWeb.Endpoint,
+        https: [
+          port: 443,
+          cipher_suite: :strong,
+          keyfile: System.get_env("SOME_APP_SSL_KEY_PATH"),
+          certfile: System.get_env("SOME_APP_SSL_CERT_PATH")
+        ]
+
   # The `cipher_suite` is set to `:strong` to support only the
   # latest and more secure SSL ciphers. This means old browsers
   # and clients may not be supported. You can set it to
@@ -92,8 +91,8 @@ if config_env() == :prod do
   # We also recommend setting `force_ssl` in your config/prod.exs,
   # ensuring no data is ever sent via http, always redirecting to https:
   #
-  #     config :sample_app, SampleAppWeb.Endpoint,
-  #       force_ssl: [hsts: true]
+      config :sample_app, SampleAppWeb.Endpoint,
+        force_ssl: [hsts: true]
   #
   # Check `Plug.SSL` for all available options in `force_ssl`.
 
